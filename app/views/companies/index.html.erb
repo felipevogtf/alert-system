@@ -1,0 +1,13 @@
+<h1 class="text-2xl font-bold">Compañias</h1>
+
+<%= link_to "New Company", new_company_path %>
+
+<div id="companies">
+  <% @companies.each do |company| %>
+    <div>
+      <%= link_to company.name, company_path(company) %>
+      <%= link_to "Edit", edit_company_path(company) %>
+      <%= button_to "Delete", company, method: :delete, data: { turbo_confirm: "Are you sure?" } %>
+    </div>
+  <% end %>
+</div>

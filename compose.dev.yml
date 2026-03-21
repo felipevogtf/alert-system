@@ -1,0 +1,40 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    volumes:
+      - .:/rails                          # proyecto mapeado → detecta cambios automáticamente
+      - bundle_cache:/usr/local/bundle    # gems persistidas entre reinicios
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env.development
+    depends_on:
+      db:
+        condition: service_healthy
+    command: bash -c "bundle install && bin/dev"
+    environment:
+      - BINDING=0.0.0.0
+    stdin_open: true   # permite correr comandos interactivos (rails console, etc.)
+    tty: true
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: alert_system_development
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  bundle_cache:
+  postgres_data:

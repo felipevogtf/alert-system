@@ -1,0 +1,28 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  url: <%= ENV["DATABASE_URL"] %>
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+  database: alert_system_test
+
+production:
+  primary:
+    <<: *default
+  cache:
+    <<: *default
+    database: alert_system_production_cache
+    migrations_paths: db/cache_migrate
+  queue:
+    <<: *default
+    database: alert_system_production_queue
+    migrations_paths: db/queue_migrate
+  cable:
+    <<: *default
+    database: alert_system_production_cable
+    migrations_paths: db/cable_migrate
