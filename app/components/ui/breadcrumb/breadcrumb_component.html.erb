@@ -1,0 +1,14 @@
+<nav class="flex items-center gap-1.5 text-gray-400 mb-3">
+  <% @items.each_with_index do |item, i| %>
+    <% if i > 0 %>
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    <% end %>
+    <% if item.path %>
+      <%= link_to item.label, item.path, class: "hover:text-gray-600 transition-colors" %>
+    <% else %>
+      <span class="<%= i == @items.size - 1 ? 'font-medium text-gray-800' : '' %>"><%= item.label %></span>
+    <% end %>
+  <% end %>
+</nav>

@@ -3,7 +3,7 @@ class CompaniesController < ApplicationController
   before_action :set_company, only: %i[ show edit update destroy ]
 
   def index
-    @companies = Company.all
+    @pagy, @companies = pagy(:offset, Company.all, limit: 10)
   end
 
   def show
