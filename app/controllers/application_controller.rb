@@ -25,7 +25,7 @@ class ApplicationController < ActionController::Base
   def authorize_action!
     action = ACTION_PERMISSION_MAP[action_name] || action_name
     unless Current.user&.can?(action, controller_name)
-      redirect_to root_path, alert: "No tienes permiso para realizar esta acción."
+      redirect_back_or_to root_path, alert: "No tienes permiso para realizar esta acción."
     end
   end
 

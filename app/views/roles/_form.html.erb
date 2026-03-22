@@ -38,7 +38,8 @@
   <div class="space-y-3">
     <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider">Permisos</p>
     <%= hidden_field_tag "role[permission_ids][]", "" %>
-    <% Permission::RESOURCES.each do |resource| %>
+    <% available_resources = Current.user.company ? Permission::RESOURCES - %w[companies] : Permission::RESOURCES %>
+    <% available_resources.each do |resource| %>
       <div class="bg-gray-50 border border-gray-100 rounded-md px-4 py-3">
         <p class="text-xs font-semibold text-gray-600 mb-3 capitalize"><%= resource.tr("_", " ") %></p>
         <div class="flex flex-wrap gap-4">

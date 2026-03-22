@@ -45,6 +45,10 @@ class RolesController < ApplicationController
   end
 
   def destroy
+    if @role == Current.user.role
+      redirect_to @role, alert: "No puedes eliminar tu propio rol."
+      return
+    end
     if @role.destroy
       redirect_to roles_path
     else
@@ -55,7 +59,12 @@ class RolesController < ApplicationController
   private
 
   def role_params
-    params.expect(role: [ :name, :description, :company_id, { permission_ids: [] } ])
+    permitted = params.expect(role: [ :name, :description, :company_id, { permission_ids: [] } ])
+    if Current.user.company && permitted[:permission_ids]
+      company_permission_ids = Permission.where(resource: "companies").pluck(:id).map(&:to_s)
+      permitted[:permission_ids] = permitted[:permission_ids].reject { |id| company_permission_ids.include?(id.to_s) }
+    end
+    permitted
   end
 
   def set_role

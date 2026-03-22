@@ -66,11 +66,12 @@
     <div class="px-6 py-4 border-b border-gray-100 bg-gray-50">
       <p class="text-[11px] font-bold uppercase tracking-wider text-gray-400">Permisos asignados</p>
     </div>
-    <% if @role.permissions.empty? %>
+    <% visible_permissions = Current.user.company ? @role.permissions.reject { |p| p.resource == "companies" } : @role.permissions %>
+    <% if visible_permissions.empty? %>
       <p class="px-6 py-8 text-sm text-gray-400 text-center">Sin permisos asignados</p>
     <% else %>
       <div class="divide-y divide-gray-100">
-        <% @role.permissions.group_by(&:resource).each do |resource, permissions| %>
+        <% visible_permissions.group_by(&:resource).each do |resource, permissions| %>
           <div class="px-6 py-4 flex items-center justify-between">
             <dt class="text-xs font-semibold text-gray-500 capitalize"><%= resource.tr("_", " ") %></dt>
             <dd class="flex flex-wrap gap-1.5 justify-end">
