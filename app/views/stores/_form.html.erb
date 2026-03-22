@@ -25,9 +25,14 @@
 
   <div class="space-y-1.5">
     <%= form.label :company_id, "Compañía", class: "block text-xs font-semibold text-gray-500 uppercase tracking-wider" %>
-    <%= form.collection_select :company_id, Company.all, :id, :name,
-          { prompt: "Selecciona una compañía" },
-          class: "w-full px-3 py-2.5 text-sm text-gray-900 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition-colors" %>
+    <% if Current.user.company.nil? %>
+      <%= form.collection_select :company_id, Company.all, :id, :name,
+            { prompt: "Selecciona una compañía" },
+            class: "w-full px-3 py-2.5 text-sm text-gray-900 bg-white border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-400 transition-colors" %>
+    <% else %>
+      <p class="px-3 py-2.5 text-sm text-gray-700 bg-gray-50 border border-gray-200 rounded-md"><%= Current.user.company.name %></p>
+      <%= form.hidden_field :company_id, value: Current.user.company_id %>
+    <% end %>
   </div>
 
   <div class="flex items-center gap-3 pt-2">

@@ -1,7 +1,8 @@
 class StoresController < ApplicationController
   before_action :set_store, only: %i[ show edit update destroy ]
+
   def index
-     @pagy, @stores = pagy(:offset, Store.all, limit: 10)
+    @pagy, @stores = pagy(:offset, company_scope(Store).includes(:company), limit: 10)
   end
 
   def show
@@ -9,10 +10,12 @@ class StoresController < ApplicationController
 
   def new
     @store = Store.new
+    @store.company = Current.user.company if Current.user.company
   end
 
   def create
     @store = Store.new(store_params)
+    @store.company = Current.user.company if Current.user.company
 
     if @store.save
       redirect_to @store
@@ -43,6 +46,6 @@ class StoresController < ApplicationController
   end
 
   def set_store
-    @store = Store.find(params[:id])
+    @store = company_scope(Store).find(params[:id])
   end
 end

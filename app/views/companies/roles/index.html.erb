@@ -1,0 +1,85 @@
+<section class="mt-10 w-full mx-auto max-w-7xl">
+
+  <%= render Ui::Breadcrumb::BreadcrumbComponent.new(items: [
+    Ui::Breadcrumb::BreadcrumbComponent::Item.new(label: "Compañías", path: companies_path),
+    Ui::Breadcrumb::BreadcrumbComponent::Item.new(label: @company.name, path: company_path(@company)),
+    Ui::Breadcrumb::BreadcrumbComponent::Item.new(label: "Roles", path: nil)
+  ]) %>
+
+  <div class="flex items-end justify-between mb-6">
+    <div class="flex items-baseline gap-3">
+      <h1 class="text-3xl font-extrabold text-gray-800">Roles</h1>
+      <%= render Ui::Badge::BadgeComponent.new(label: "#{@pagy.count} registros") %>
+    </div>
+    <%= render Ui::Button::FlatButtonComponent.new(label: "Nuevo rol", path: new_company_role_path(@company)) do |c| %>
+      <% c.with_icon do %>
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+      <% end %>
+    <% end %>
+  </div>
+
+  <%= render Ui::Table::TableComponent.new(
+    pagy: @pagy,
+    empty_message: "No hay roles",
+    empty_description: "Comienza creando el primer rol para #{@company.name}."
+  ) do |t| %>
+
+    <% t.with_head do %>
+      <%= render Ui::Table::ThComponent.new(label: "Nombre") %>
+      <%= render Ui::Table::ThComponent.new(label: "Descripción") %>
+      <%= render Ui::Table::ThComponent.new(label: "Permisos") %>
+      <%= render Ui::Table::ThComponent.new(label: "Acciones", align: :right) %>
+    <% end %>
+
+    <% t.with_body do %>
+      <% @roles.each do |role| %>
+        <%= render Ui::Table::RowComponent.new do %>
+
+          <%= render Ui::Table::TdComponent.new do %>
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded bg-gray-100 flex items-center justify-center flex-shrink-0">
+                <span class="text-sm font-bold text-gray-500"><%= role.name.first.upcase %></span>
+              </div>
+              <%= link_to company_role_path(@company, role), class: "font-semibold text-gray-900 hover:text-blue-600 transition-colors text-sm" do %>
+                <%= role.name %>
+              <% end %>
+            </div>
+          <% end %>
+
+          <%= render Ui::Table::TdComponent.new(muted: true) do %>
+            <%= role.description.presence || "—" %>
+          <% end %>
+
+          <%= render Ui::Table::TdComponent.new do %>
+            <%= render Ui::Badge::BadgeComponent.new(label: "#{role.permissions.size} permisos") %>
+          <% end %>
+
+          <%= render Ui::Table::TdComponent.new(align: :right) do %>
+            <div class="flex justify-end gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+              <%= link_to edit_company_role_path(@company, role),
+                    class: "p-2 rounded-md text-gray-400 hover:text-gray-700 hover:bg-gray-100 active:scale-90 transition-all",
+                    title: "Editar" do %>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536M9 13l6.586-6.586a2 2 0 012.828 0l.172.172a2 2 0 010 2.828L12 16H9v-3z" />
+                </svg>
+              <% end %>
+              <%= button_to company_role_path(@company, role), method: :delete,
+                    data: { turbo_confirm: "¿Eliminar #{role.name}?" },
+                    title: "Eliminar",
+                    class: "p-2 rounded-md text-red-400 hover:text-red-600 hover:bg-red-50 active:scale-90 transition-all cursor-pointer bg-transparent border-0" do %>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6M9 7h6m2 0a2 2 0 00-2-2H9a2 2 0 00-2 2m12 0H3" />
+                </svg>
+              <% end %>
+            </div>
+          <% end %>
+
+        <% end %>
+      <% end %>
+    <% end %>
+
+  <% end %>
+
+</section>

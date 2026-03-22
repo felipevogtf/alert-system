@@ -1,9 +1,11 @@
 # app/controllers/companies_controller.rb
 class CompaniesController < ApplicationController
+  before_action :require_global_user!
   before_action :set_company, only: %i[ show edit update destroy ]
 
   def index
-    @pagy, @companies = pagy(:offset, Company.all, limit: 10)
+    scope = Current.user.company.nil? ? Company.all : Company.where(id: Current.user.company_id)
+    @pagy, @companies = pagy(:offset, scope, limit: 10)
   end
 
   def show
