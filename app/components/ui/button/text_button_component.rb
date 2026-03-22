@@ -1,6 +1,4 @@
-class Ui::Button::FlatComponent < ViewComponent::Base
-  renders_one :icon
-
+class Ui::Button::TextButtonComponent < ViewComponent::Base
   def initialize(label:, path:)
     @label = label
     @path = path

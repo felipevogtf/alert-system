@@ -17,11 +17,11 @@
   </div>
 
   <div class="flex items-center gap-3 pt-2">
-    <%= form.submit(form.object.new_record? ? "Crear compañía" : "Guardar cambios",
-          class: "bg-gray-800 text-white text-sm font-semibold px-5 py-2.5 rounded-md hover:bg-gray-700 active:scale-95 transition-all cursor-pointer") %>
-    <%= link_to cancel_path, class: "text-sm text-gray-400 hover:text-gray-700 transition-colors" do %>
-      Cancelar
-    <% end %>
+    <%= render Ui::Button::FlatButtonComponent.new(
+      label: form.object.new_record? ? "Crear compañía" : "Guardar cambios",
+      type: :submit
+    ) %>
+    <%= render Ui::Button::TextButtonComponent.new(label: "Cancelar", path: cancel_path) %>
   </div>
 
 <% end %>

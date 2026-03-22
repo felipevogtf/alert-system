@@ -1,4 +1,4 @@
-<section class="mt-10 w-full mx-auto">
+<section class="mt-10 w-full mx-auto max-w-7xl">
 
   <%= render Ui::Breadcrumb::BreadcrumbComponent.new(items: [
     Ui::Breadcrumb::BreadcrumbComponent::Item.new(label: "Management", path: nil),
@@ -16,7 +16,7 @@
     <h1 class="text-3xl font-extrabold tracking-tight text-gray-900">Nueva compañía</h1>
   </div>
 
-  <div class="bg-white border border-gray-200 rounded-md p-6">
+  <div class="bg-white border border-gray-200 rounded-md p-6 shadow-xs">
     <%= render "form", company: @company, cancel_path: companies_path %>
   </div>
 

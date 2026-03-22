@@ -1,0 +1,13 @@
+<% if delete? %>
+  <%= button_to @path, method: :delete,
+        data: (@confirm ? { turbo_confirm: @confirm } : {}),
+        class: "#{css} cursor-pointer bg-transparent" do %>
+    <%= icon if icon %>
+    <%= @label %>
+  <% end %>
+<% else %>
+  <%= link_to @path, class: css do %>
+    <%= icon if icon %>
+    <%= @label %>
+  <% end %>
+<% end %>

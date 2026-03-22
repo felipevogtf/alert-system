@@ -1,0 +1,12 @@
+<% css = "inline-flex items-center gap-2 bg-gray-600 text-white text-sm font-semibold px-5 py-3 rounded-md hover:bg-gray-500 transition-all" %>
+<% if submit? %>
+  <button type="submit" class="<%= css %> cursor-pointer">
+    <%= icon if icon %>
+    <%= @label %>
+  </button>
+<% else %>
+  <%= link_to @path, class: css do %>
+    <%= icon if icon %>
+    <%= @label %>
+  <% end %>
+<% end %>
