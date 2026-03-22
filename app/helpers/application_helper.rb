@@ -1,4 +1,13 @@
 module ApplicationHelper
+  def safe_return_to(fallback)
+    path = params[:return_to]
+    return fallback unless path.present?
+    uri = URI.parse(path)
+    uri.relative? && uri.path.start_with?("/") ? path : fallback
+  rescue URI::InvalidURIError
+    fallback
+  end
+
   def sidebar_link(label, path, controller_name:, &block)
     active = current_page?(path) || request.path.start_with?(path == root_path ? "\0" : path)
     css = active \

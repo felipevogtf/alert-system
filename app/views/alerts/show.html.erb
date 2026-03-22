@@ -1,4 +1,4 @@
-<% back_path = params[:return_to].presence || alerts_path %>
+<% back_path = safe_return_to(alerts_path) %>
 
 <section class="mt-10 w-full mx-auto max-w-7xl">
 
